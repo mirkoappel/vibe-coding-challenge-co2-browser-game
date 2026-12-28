@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Railbird · The carbon crossing</title>
+<style>
+:root{--ink:#031f33;--paper:#fff1d8;--red:#bb2e12;--green:#00655c;color:var(--ink);background:var(--paper);font:600 clamp(16px,1.4vw,22px)/1.2 "Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1750px}
+button,a{color:inherit;font:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;min-height:44px}
+button:focus-visible,a:focus-visible{outline:3px dashed var(--red);outline-offset:3px}
+header,nav,.brand,.summary,.ride{display:flex;align-items:center}
+header{justify-content:space-between;padding:.4rem 2.2%}
+.brand,h1,.ride b{font-family:"Arial Black","Segoe UI",sans-serif;font-weight:900;letter-spacing:-.055em}
+.brand{font-size:clamp(26px,3.35vw,58px);gap:.25em;line-height:1}
+.brand svg{width:2.2em;fill:#df3013}
+nav{font-weight:800;gap:1.35em;font-size:1.12em}
+nav:before{content:"";height:1.1em;background:var(--red);width:2px;order:2}
+nav button:last-child{order:3}
+nav button:hover,.leg:hover{color:var(--red)}
+.panorama{overflow:hidden;height:clamp(180px,min(32vw,46svh),560px)}
+img{width:100%;height:100%;object-fit:cover;object-position:46% 44%}
+main{padding:0 2.1% 1rem}
+.summary{gap:2%;margin:1em 0;justify-content:space-between}
+#hint{width:20%;margin:0;font-weight:700;line-height:1.23}
+h1{font-size:clamp(24px,4.75vw,82px);line-height:1.08;margin:0}
+.divider{width:2px;background:var(--red);height:2.3em}
+.meter{display:grid;gap:.1em}
+.meter b{font-weight:900;letter-spacing:-.045em;font-size:clamp(20px,2.45vw,43px);font-variant-numeric:tabular-nums}
+.meter small{font-size:.8em}
+.over{color:var(--red)}
+.win{color:var(--green)}
+#legs{display:grid;grid-template-columns:repeat(4,1fr);margin:0 4.6% 1.25em}
+.leg{display:grid;grid-template-rows:auto 1.5em auto;position:relative;align-items:center;justify-items:center;font-size:1.06em;font-weight:800}
+.leg strong{font-size:1.22em;letter-spacing:-.04em}
+.leg i{height:.24em;width:100%;background:currentColor}
+.leg i:before,.leg:last-child i:after{content:"";box-sizing:border-box;border:.19em solid var(--ink);position:absolute;left:0;width:1.2em;height:1.2em;border-radius:50%;background:var(--paper);transform:translate(-50%,-40%);z-index:1}
+.leg:last-child i:after{left:100%}
+.leg span,.leg em{position:absolute;bottom:0;left:0;transform:translateX(-50%);font-style:normal;color:var(--ink)}
+.leg em{left:100%}
+.leg small{font-size:.85em}
+.leg[aria-pressed=true]{color:var(--red)}
+.leg[aria-pressed=true] strong{text-decoration:underline;text-underline-offset:.17em}
+.leg[aria-pressed=true] i:before,.leg.set i:before{background:currentColor}
+.set{color:var(--green)}
+#rides{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3vw}
+.ride{padding:.72em 0;border:2px solid var(--ink);border-radius:1em;text-align:left;font-size:1.15em;transition:background .16s,color .16s}
+.ride svg{width:45%;max-height:4.1em;fill:currentColor;padding:0 4%}
+.ride div{border-left:2px solid;padding-left:5%;line-height:1.42;display:grid;font-variant-numeric:tabular-nums}
+.ride b{font-size:1.6em;line-height:1.12}
+.ride[aria-pressed=true],#next,dialog button{background:var(--ink);color:var(--paper)}
+@media(hover:hover){.ride:hover{background:var(--ink);color:var(--paper)}}
+#next,dialog button{border-radius:.5em;padding:.65em 1.3em}
+#next{margin:0 auto .75em;display:block}
+#next[hidden]{display:none}
+dialog{width:min(94%,32em);max-height:88svh;background:var(--paper);color:var(--ink);border-radius:1em;padding:1.3em;border:2px solid var(--ink);font-weight:500}
+dialog::backdrop{background:#031f33b8}
+dialog h2{margin:0}
+dialog p{line-height:1.45}
+dialog a{color:var(--green)}
+@media(max-width:820px){
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:.5em;margin:.8em 0 1.2em}
+.summary .divider{display:none}
+h1,#hint{grid-column:1/-1;width:100%}
+h1{grid-row:1;font-size:clamp(31px,7vw,46px)}
+#hint{font-size:15px}
+.meter{padding-left:.65em;border-left:2px solid var(--red)}
+.ride{flex-direction:column;text-align:center;font-size:clamp(13px,3.15vw,18px);gap:.5em}
+.ride svg{width:85%;height:3em}
+.ride div{padding:0;border:0}
+.ride b{font-size:1.4em}
+.leg{font-size:clamp(13px,3.4vw,18px)}
+.leg strong{font-size:1.07em}
+nav{font-size:clamp(13px,3.25vw,18px);gap:.65em}
+main{padding-inline:4%}
+.brand{font-size:clamp(22px,5.5vw,34px)}
+.panorama{height:clamp(170px,43vw,310px)}
+}
+@media(max-width:370px){.brand svg{width:1.5em}.leg{font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 100 50" aria-hidden="true"><path d="M0 45h33L54 25 18 1h39q9 0 13 14l7-8q8-7 23 3l-9 1Q81 30 69 36L32 50l10-9-8 7H0zM5 37h32l-5 5H1zm9-8h32l-5 5H9z"/></svg>Railbird</div>
+<nav><button id="rules">Data &amp; rules</button><button id="reset">Restart</button></nav>
+</header>
+<div class="panorama"><img src="crossing.png" alt="A vermilion train crossing a river on a mountain viaduct."></div>
+<main>
+<section class="summary" aria-live="polite" aria-atomic="true">
+<p id="hint"></p><span class="divider"></span><h1></h1>
+<span class="divider"></span><div class="meter" id="carbon"><b></b><small></small></div>
+<span class="divider"></span><div class="meter" id="clock"><b></b><small></small></div>
+</section>
+<div id="legs" role="group" aria-label="Select any leg to edit"></div>
+<button id="next" hidden></button>
+<div id="rides" role="group">
+<button class="ride"><svg viewBox="0 0 120 65" aria-hidden="true"><path fill-rule="evenodd" d="M7 53q-7-2-5-14l6-17q2-7 11-7h20l79 10v24l-79 6zM12 23 8 36h10l4-13zm14 0-3 13h11V23zm15 1v13h12V25zm16 2v11h11V27zm15 2v9h10v-8zm14 1v9h9v-8zm13 2v8h7v-7zm10 1v7h6v-6zM7 45a3 3 0 1 0 6 0 3 3 0 1 0-6 0m18 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/><path d="M36 16 45 4H27l-6 3m9-3 16 12m0-12h8l5 3M3 63l115-10" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><div><b>Rail</b><span></span><span></span></div></button>
+<button class="ride"><svg viewBox="0 0 120 65" aria-hidden="true"><path fill-rule="evenodd" d="M4 47V21q0-12 11-12h85q8 0 10 9l7 24q2 8-5 8H5zm6-29v13h16V15H14q-4 0-4 3m19-3v16h17V15zm20 0v16h17V15zm20 0v16h16V15zm19 0v16l13 5h9l-6-19-4-2zM18 51a10 10 0 1 0 20 0 10 10 0 1 0-20 0m65 0a10 10 0 1 0 20 0 10 10 0 1 0-20 0"/><circle cx="28" cy="51" r="5"/><circle cx="93" cy="51" r="5"/></svg><div><b>Coach</b><span></span><span></span></div></button>
+<button class="ride"><svg viewBox="0 0 120 65" aria-hidden="true"><path fill-rule="evenodd" d="M2 46V27l13-3 18-13h34l24 14 21 4q7 1 7 19h-14a13 13 0 0 0-26 0H41a13 13 0 0 0-26 0zm24-21h23l-1-10H37zm28 0h27L65 15H53z"/><circle cx="28" cy="49" r="10"/><circle cx="92" cy="49" r="10"/></svg><div><b>Car</b><span></span><span></span></div></button>
+</div>
+</main>
+<dialog><h2>Crossing the valley</h2>
+<p>Reach E within both budgets. Pick a ride to move on. Select any distance to revise it. Restart clears this crossing. There are three timetables to solve.</p>
+<p>Each trip costs its distance times the German average emissions per passenger-kilometre. Long-distance rail uses 26 g CO₂e, coach 30 g and car 164 g. Lower totals mean fewer emissions compared with driving every leg.</p>
+<p>These averages include energy supply and exclude vehicle and infrastructure production. Distances and journey times, including waits, are invented for the puzzle. The savings are estimates for one passenger, not offsets.</p>
+<p><a href="https://www.umweltbundesamt.de/sites/default/files/medien/366/bilder/dateien/vtv_2024_pv_tab_pdf.pdf" target="_blank" rel="noopener">German Environment Agency · TREMOD 6.71B, 2024 data (PDF)</a></p>
+<form method="dialog"><button>Back to the route</button></form></dialog>
+<script>
+const schedules = [[[75,160,240,110],[[95,65,55],[85,145,110],[140,210,160],[125,100,70]],390,34000],[[100,150,200,90],[[90,80,60],[150,165,95],[120,180,125],[95,65,55]],370,35500],[[125,180,210,150],[[120,105,70],[125,145,110],[170,165,130],[120,110,100]],470,39000]];
+const names = ['Rail','Coach','Car'];
+const grams = [26,30,164];
+const get = s => document.querySelector(s);
+const rides = [...document.querySelectorAll('.ride')];
+const legs = get('#legs');
+const next = get('#next');
+const kg = n => Number((n/1000).toFixed(3))+' kg';
+const time = n => Math.floor(n/60)+' h '+String(n%60).padStart(2,'0');
+let round = 0, active, choices;
+function begin(){
+  choices = Array(4).fill(null);
+  active = 0;
+  render();
+}
+function meter(id,used,total,fmt,unit){
+  get(id+' b').textContent = fmt(Math.abs(total-used));
+  get(id+' small').textContent = unit+(used>total?'over':'left')+' of '+fmt(total);
+  get(id).classList.toggle('over',used>total);
+}
+function render(){
+  const [km,mins,maxMinutes,maxGrams] = schedules[round];
+  let g=0, t=0;
+  choices.forEach((choice,i)=>{
+    if(choice!==null){g+=km[i]*grams[choice];t+=mins[i][choice]}
+    const leg=legs.children[i];
+    leg.setAttribute('aria-pressed',active===i);
+    leg.classList.toggle('set',choice!==null);
+    leg.querySelector('strong').textContent=km[i]+' km';
+    leg.querySelector('small').textContent=names[choice]||'—';
+  });
+  meter('#carbon',g,maxGrams,kg,'CO₂e ');
+  meter('#clock',t,maxMinutes,time,'');
+  const full=!choices.includes(null), won=full && t<=maxMinutes && g<=maxGrams;
+  get('h1').textContent=won?'Made it!':full?'Try a swap':'Plan the crossing';
+  get('h1').classList.toggle('win',won);
+  const saved = km.reduce((sum,d)=>sum+d*grams[2],0)-g;
+  get('#hint').textContent=won?kg(saved)+' CO₂e avoided vs driving. '+kg(g)+' in '+time(t)+'.':
+    full?'Select a leg and change the ride to fit both limits.':
+    'Route '+(round+1)+'/3 · Choose a ride for each leg. Stay within both limits.';
+  next.hidden=!won;
+  next.textContent=round===2?'All three crossed · Play again':'Next crossing →';
+  get('#rides').setAttribute('aria-label','Choose a ride for '+ 'ABCD'[active]+' to '+'BCDE'[active]);
+  rides.forEach((ride,j)=>{
+    ride.setAttribute('aria-pressed',choices[active]===j);
+    const spans=ride.querySelectorAll('span');
+    spans[0].textContent=kg(km[active]*grams[j])+' CO₂e';
+    spans[1].textContent=time(mins[active][j]);
+  });
+}
+for(let i=0;i<4;i++){
+  const b=document.createElement('button');
+  b.className='leg';
+  b.innerHTML='<strong></strong><i></i><small></small><span>'+'ABCD'[i]+'</span>'+(i===3?'<em>E</em>':'');
+  b.onclick=()=>{active=i;render()};
+  legs.append(b);
+}
+rides.forEach((ride,j)=>ride.onclick=()=>{
+  choices[active]=j;
+  if(choices.includes(null)){
+    do{active=(active+1)%4}while(choices[active]!==null);
+  }
+  render();
+});
+next.onclick=()=>{round=(round+1)%schedules.length;begin();legs.firstChild.focus()};
+get('#rules').onclick=()=>get('dialog').showModal();
+get('#reset').onclick=begin;
+begin();
+</script>
+</body>
+</html>
